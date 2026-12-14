@@ -8,6 +8,27 @@ empty_user_agent:
 suspicious_user_agents:
   points: 35
 
+# Generic HTTP client libraries (okhttp, python-requests, curl, …) mean
+# "automated", not "hostile": mobile apps, webhooks and partner integrations
+# use them every day. Scored only when no suspicious UA matched.
+# Requires VeilGate >= 1.2 (older engines ignore this block).
+automation_user_agents:
+  points: 10
+
+# Per-family point caps. Correlated signals (several "many paths" signals
+# from one page load) can't stack past their family's cap, and a tarpit
+# needs a decisive signal or evidence from 2+ families (tarpit_min_families
+# in veilgate.yaml). 0 = uncapped. Requires VeilGate >= 1.2.
+family_caps:
+  deception: 0
+  payload: 0
+  discovery: 40
+  client: 40
+  behaviour: 30
+  network: 40
+  ml: 25
+  custom: 0
+
 browser_headers:
   tiers:
     - missing: 3

@@ -3,27 +3,34 @@
 # the `full` or `partial` points set in config.yaml.
 
 toolchain:
+  # /.well-known/ is fetched by browsers, OIDC clients and mobile OSes, so
+  # it is not recon. /api/ and /login are normal app traffic, not probes.
   recon_paths:
     - /robots.txt
     - /sitemap.xml
-    - /.well-known/
   probe_paths:
     - /admin
-    - /login
-    - /api/
     - /.git
     - /.env
     - /wp-
+  # Exploit markers must be injection syntax, not single characters or
+  # words: `'`, `--`, `select` and `union` matched apostrophes in search
+  # terms, slugs and PostgREST/Supabase `?select=` queries.
   exploit_markers:
-    - "'"
-    - "\""
-    - "--"
     - "<script"
     - "../"
-    - union
-    - select
+    - "..%2f"
+    - "union+select"
+    - "union%20select"
+    - "union select"
+    - "' or 1=1"
+    - "'+or+1=1"
+    - "%27+or+1%3d1"
+    - "%27%20or%201=1"
     - or+1=1
     - or%201=1
+    - "'--"
+    - "%27--"
     - "|id"
     - "&&id"
     - "`id`"
@@ -100,10 +107,19 @@ wordlist_paths:
     - /web.config
     - /WEB-INF/
     - /application.wadl
-    - /api/swagger
-    - /swagger-ui
+    # API docs (/swagger-ui, /api/swagger) are browsed by real developers;
+    # the schema_first behavioral signal covers spec-first agents instead.
     - /debug/pprof
-    - /actuator
+    # Spring actuator: only the sensitive endpoints. /actuator/health and
+    # /actuator/info are hit by load balancers and Kubernetes probes.
+    - /actuator/env
+    - /actuator/heapdump
+    - /actuator/threaddump
+    - /actuator/configprops
+    - /actuator/mappings
+    - /actuator/gateway
+    - /actuator/jolokia
+    - /actuator/logfile
     - /console/
     - /install.php
     - /setup.php
@@ -134,7 +150,6 @@ wordlist_paths:
     - /jenkins
     - /crumbIssuer/
     - /scriptText
-    - /job/
     # --- Laravel / PHP debug ---
     - /_ignition/
     - /vendor/phpunit/
@@ -152,10 +167,6 @@ wordlist_paths:
     - /debug/vars
     # --- Jupyter ---
     - /terminals/
-    - /api/sessions
-    - /api/contents
-    # --- GraphQL introspection ---
-    - /playground
     # --- Atlassian ---
     - /confluence
     - /login.action
@@ -179,6 +190,5 @@ wordlist_paths:
     - /application.yml
     - /local_settings.py
     - /settings.py
-    - /config.json
     - /config.yml
     - /config.yaml

@@ -1,0 +1,59 @@
+# High-precision payload markers for request bodies.
+#
+# Bodies carry user-written content: forum posts about security, HTML email
+# templates, code snippets, markdown. Generic markers such as "<script",
+# "../", "<!DOCTYPE", "sleep(" or "curl " match that content, so bodies are
+# scanned with this list only. Every entry here is syntax with no ordinary
+# prose or markup meaning.
+#
+# Requires VeilGate >= 1.2. Older engines scan bodies with the URL list.
+
+injection_markers:
+  body_substrings:
+    # --- Log4Shell / JNDI ---
+    - "${jndi:"
+    - "${::-j}"
+    - "${lower:j"
+    - "${env:aws_"
+    # --- Spring4Shell / OGNL / SpEL ---
+    - class.module.classloader
+    - "%{(#"
+    - "t(java.lang.runtime)"
+    # --- SSTI probes ---
+    - "{{7*7}}"
+    - "${7*7}"
+    - "<%= 7*7 %>"
+    - "{{config.__class__"
+    - "{{self.__init__"
+    - "__globals__"
+    # --- SQLi ---
+    - "' union select"
+    - "union all select null"
+    - "' or '1'='1"
+    - "' or 1=1--"
+    - "pg_sleep("
+    - "waitfor delay '"
+    - "benchmark(1000000"
+    - "information_schema.tables"
+    # --- NoSQL operator injection in JSON ---
+    - "{\"$ne\":"
+    - "{\"$gt\":"
+    - "{\"$where\":"
+    - "{\"$regex\":"
+    # --- XXE ---
+    - "<!entity"
+    - "system \"file://"
+    # --- Prototype pollution ---
+    - "\"__proto__\":"
+    - "\"constructor\":{\"prototype\""
+    # --- Command injection ---
+    - "$(id)"
+    - ";cat /etc/passwd"
+    - "|cat /etc/passwd"
+    - "/bin/sh -c"
+    # --- File / SSRF targets ---
+    - "/etc/passwd"
+    - "169.254.169.254/latest"
+    - "file:///etc/"
+    - "gopher://"
+    - "dict://"

@@ -4,16 +4,20 @@
 # Add OOB interaction hosts in oob.yaml.
 
 injection_markers:
+  # Referer and Cookie are not scanned: Referer carries the visitor's
+  # previous page URL (including their search terms) and cookies often hold
+  # encoded app state, so both produced false positives on real users.
   headers:
     - User-Agent
-    - Referer
     - X-Forwarded-For
     - X-Forwarded-Host
     - X-Real-IP
     - X-Original-URL
     - X-Rewrite-URL
     - Host
-    - Cookie
+  # Matched against the decoded URL path and query (VeilGate >= 1.2 decodes
+  # up to three rounds of URL encoding and strips SQL /**/ comments first)
+  # and the headers above. Request bodies use body-markers.yaml.
   substrings:
     # --- Log4Shell / JNDI ---
     - "${jndi:"
@@ -39,14 +43,15 @@ injection_markers:
     - "javascript:"
     - "alert("
     - "alert(1)"
-    - "prompt("
     - "document.cookie"
     # --- SQLi ---
     - " union select"
     - "union+select"
     - "UNION%20SELECT"
-    - "' or "
-    - "\" or "
+    - "union all select"
+    - "' or 1=1"
+    - "' or '1'='1"
+    - "\" or \"1\"=\"1"
     - " or 1=1"
     - "' OR '1"
     - "SLEEP("
@@ -63,12 +68,9 @@ injection_markers:
     - ";id"
     - "|id"
     - "&&id"
-    - "`id`"
     - "$(id)"
     - "/bin/sh"
     - "/bin/bash"
-    - "wget "
-    - "curl "
     - "; cat /etc/"
     # --- Path traversal ---
     - "../"

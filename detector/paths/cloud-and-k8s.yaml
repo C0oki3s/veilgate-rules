@@ -15,8 +15,6 @@ toolchain:
     # Kubernetes API / dashboard
     - /api/v1/namespaces
     - /apis/apps/v1/
-    - /healthz
-    - /readyz
     - /k8s/
     - /kubernetes/
     # Spring Boot Actuator

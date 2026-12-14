@@ -12,7 +12,7 @@ injection_markers:
     - "{{config}}"
     - "{{self}}"
     # --- XXE / XML injection ---
-    - "<!DOCTYPE"
+    # "<!DOCTYPE" alone is every HTML/XML document, not an attack.
     - "<!ENTITY"
     - "SYSTEM \"file://"
     - "SYSTEM \"http://"

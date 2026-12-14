@@ -48,8 +48,34 @@ signals:
   suspicious_ua:
     enabled: true
     description: >-
-      User-Agent matches a known tool, scanner, or library substring
-      (sqlmap, nuclei, python-requests, go-http-client, curl, …).
+      User-Agent matches a known attack tool or scanner (sqlmap, nuclei,
+      ffuf, …).
+
+  automation_ua:
+    enabled: true
+    description: >-
+      User-Agent is a generic HTTP client library (python-requests, okhttp,
+      go-http-client, curl, …). Means automated, not hostile; lower weight
+      than suspicious_ua. VeilGate >= 1.2.
+
+  declared_bot:
+    enabled: true
+    description: >-
+      User-Agent matches a declared crawler or bot in detector/bots/
+      (AI crawler, link preview, monitor, or a search bot whose DNS check
+      is still pending). Informational by default (0 points).
+
+  verified_bot:
+    enabled: true
+    description: >-
+      Search/monitoring bot verified by forward-confirmed reverse DNS. The
+      request is exempt from scoring.
+
+  bot_ua_spoofed:
+    enabled: true
+    description: >-
+      User-Agent claims a verifiable bot (Googlebot, Bingbot, …) but reverse
+      DNS does not match: a scanner wearing a search-engine UA.
 
   sparse_headers:
     enabled: true
