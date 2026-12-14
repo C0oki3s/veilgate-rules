@@ -1,0 +1,29 @@
+# Generic HTTP client libraries and CLI fetchers.
+#
+# These identify automation, not hostility: Android apps (okhttp), Java and
+# Go services, webhooks, partner integrations and monitoring all use them.
+# They score automation_user_agents.points (10 by default) instead of the
+# 35-point suspicious tier, and only when no suspicious UA matched.
+# Requires VeilGate >= 1.2.
+
+automation_user_agents:
+  substrings:
+    - python-requests
+    - python-urllib
+    - python-httpx
+    - aiohttp
+    - go-http-client
+    - okhttp
+    - reqwest
+    - libwww-perl
+    - ruby
+    - java/
+    - "curl/"
+    - "wget/"
+    - "httpie/"
+    - axios/
+    - node-fetch
+    - undici
+    - got (https://github.com/sindresorhus/got)
+    # Generic word; real tools are matched by name in core.yaml.
+    - scanner

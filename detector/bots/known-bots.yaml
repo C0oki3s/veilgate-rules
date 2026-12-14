@@ -1,0 +1,151 @@
+# Declared crawlers and bots, identified by User-Agent.
+#
+# Requires VeilGate >= 1.2.
+#
+# Entries with `rdns` are verified with forward-confirmed reverse DNS
+# (reverse lookup must end in one of the suffixes, and that hostname must
+# resolve back to the client IP). Verification runs in the background:
+#   - verified  → request scores 0 and is tagged verified_bot
+#   - failed    → bot_ua_spoofed (spoof_points, default 30): a scanner
+#                 wearing a search-engine User-Agent
+#   - pending / no rdns → declared_bot with `points` (0 = informational),
+#                 and the request is scored normally
+#
+# Categories: search, ai_crawler (training/indexing crawlers),
+# ai_assistant (fetches on behalf of a user in a chat), social (link
+# previews), monitor, seo.
+#
+# First match wins, so list specific tokens before generic ones.
+
+known_bots:
+  # --- Search engines (verifiable) ---
+  - name: Googlebot
+    category: search
+    ua: [googlebot, google-inspectiontool, googleother, adsbot-google, mediapartners-google, storebot-google, google-safety]
+    rdns: [.googlebot.com, .google.com, .googleusercontent.com]
+  - name: Bingbot
+    category: search
+    ua: [bingbot, adidxbot, bingpreview, msnbot]
+    rdns: [.search.msn.com]
+  - name: Applebot
+    category: search
+    ua: [applebot]
+    rdns: [.applebot.apple.com]
+  - name: YandexBot
+    category: search
+    ua: [yandexbot, yandeximages, yandexmobilebot]
+    rdns: [.yandex.ru, .yandex.net, .yandex.com]
+  - name: Baiduspider
+    category: search
+    ua: [baiduspider]
+    rdns: [.baidu.com, .baidu.jp]
+  - name: Amazonbot
+    category: ai_crawler
+    ua: [amazonbot]
+    rdns: [.crawl.amazonbot.amazon]
+  - name: DuckDuckBot
+    category: search
+    ua: [duckduckbot, duckassistbot]
+
+  # --- AI assistants fetching for a user (one-off, user-initiated) ---
+  - name: ChatGPT-User
+    category: ai_assistant
+    ua: [chatgpt-user]
+  - name: Claude-User
+    category: ai_assistant
+    ua: [claude-user]
+  - name: Perplexity-User
+    category: ai_assistant
+    ua: [perplexity-user]
+  - name: MistralAI-User
+    category: ai_assistant
+    ua: [mistralai-user]
+
+  # --- AI crawlers (training / search indexing) ---
+  - name: GPTBot
+    category: ai_crawler
+    ua: [gptbot]
+  - name: OAI-SearchBot
+    category: ai_crawler
+    ua: [oai-searchbot]
+  - name: ClaudeBot
+    category: ai_crawler
+    ua: [claudebot, claude-searchbot, anthropic-ai]
+  - name: PerplexityBot
+    category: ai_crawler
+    ua: [perplexitybot]
+  - name: Meta-ExternalAgent
+    category: ai_crawler
+    ua: [meta-externalagent, meta-externalfetcher]
+  - name: CCBot
+    category: ai_crawler
+    ua: [ccbot]
+  - name: Bytespider
+    category: ai_crawler
+    ua: [bytespider]
+  - name: cohere-ai
+    category: ai_crawler
+    ua: [cohere-ai, cohere-training-data-crawler]
+  - name: Diffbot
+    category: ai_crawler
+    ua: [diffbot]
+  - name: YouBot
+    category: ai_crawler
+    ua: [youbot]
+
+  # --- Link previews ---
+  - name: facebookexternalhit
+    category: social
+    ua: [facebookexternalhit, facebookcatalog]
+  - name: Twitterbot
+    category: social
+    ua: [twitterbot]
+  - name: LinkedInBot
+    category: social
+    ua: [linkedinbot]
+  - name: Slackbot
+    category: social
+    ua: [slackbot]
+  - name: Discordbot
+    category: social
+    ua: [discordbot]
+  - name: TelegramBot
+    category: social
+    ua: [telegrambot]
+  - name: WhatsApp
+    category: social
+    ua: [whatsapp/]
+
+  # --- Uptime / health monitoring ---
+  - name: kube-probe
+    category: monitor
+    ua: [kube-probe]
+  - name: ELB-HealthChecker
+    category: monitor
+    ua: [elb-healthchecker]
+  - name: GoogleHC
+    category: monitor
+    ua: [googlehc]
+  - name: UptimeRobot
+    category: monitor
+    ua: [uptimerobot]
+  - name: Pingdom
+    category: monitor
+    ua: [pingdom]
+  - name: StatusCake
+    category: monitor
+    ua: [statuscake]
+  - name: Datadog Synthetics
+    category: monitor
+    ua: [datadogsynthetics]
+
+  # --- SEO crawlers ---
+  - name: AhrefsBot
+    category: seo
+    ua: [ahrefsbot, ahrefssiteaudit]
+  - name: SemrushBot
+    category: seo
+    ua: [semrushbot]
+  - name: MJ12bot
+    category: seo
+    ua: [mj12bot]

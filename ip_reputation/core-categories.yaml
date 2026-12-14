@@ -49,8 +49,12 @@ categories:
       - 173.249.0.0/17
       - 207.180.192.0/18
 
+  # Private addresses reach VeilGate legitimately: load balancers without
+  # trusted_proxies configured, Kubernetes probes, internal users. Kept as a
+  # category for dashboards but scored 0; configure trusted_proxies so the
+  # real client IP is used instead.
   - name: rfc1918_leak
-    points: 15
+    points: 0
     cidrs:
       - 10.0.0.0/8
       - 172.16.0.0/12

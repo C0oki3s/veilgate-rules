@@ -16,7 +16,7 @@ suspicious_user_agents:
     - crewai
     - langchain
     - smolagents
-    - agno
+    - agno/
     - browser-use
     # --- AI-augmented recon tools ---
     - reconaio
