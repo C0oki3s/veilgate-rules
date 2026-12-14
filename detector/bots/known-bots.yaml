@@ -22,7 +22,8 @@ known_bots:
   - name: Googlebot
     category: search
     ua: [googlebot, google-inspectiontool, googleother, adsbot-google, mediapartners-google, storebot-google, google-safety]
-    rdns: [.googlebot.com, .google.com, .googleusercontent.com]
+    # Not .googleusercontent.com: ordinary Compute Engine VMs get PTRs there.
+    rdns: [.googlebot.com, .google.com]
   - name: Bingbot
     category: search
     ua: [bingbot, adidxbot, bingpreview, msnbot]
